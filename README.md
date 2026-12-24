@@ -1,81 +1,60 @@
-# California Housing Price Analysis & Valuation Engine
+# California house prices, 1990
 
-[![Live Valuation Engine](https://img.shields.io/badge/Live%20Engine-GitHub%20Pages-f97316?style=for-the-badge&logo=google-chrome)](https://kartikeya-rana-2004.github.io/House-Price-prediction-model/)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Random%20Forest%20%7C%20GB-orange?style=for-the-badge&logo=scikitlearn)](https://scikit-learn.org/)
-[![Cross-Validation](https://img.shields.io/badge/10--Fold%20CV-R%C2%B2%200.824-brightgreen?style=for-the-badge)](https://kartikeya-rana-2004.github.io/House-Price-prediction-model/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+Predicts the median house value of 20,640 California census areas from the 1990 census.
 
-Exploratory Data Analysis (EDA), feature engineering, geospatial correlation analysis, and regression modeling on 20,640 California census block groups derived from the 1990 U.S. Census.
+**[Click the map to get an estimate](https://kartikeya-rana-2004.github.io/House-Price-prediction-model/)**
 
----
+The page runs a trained gradient boosting model in your browser. Values are in 1990 dollars, so don't use them to price a home today.
 
-## 🚀 Live Interactive Valuation Engine
+## Results
 
-👉 **Explore the live interactive estimator:** [**https://kartikeya-rana-2004.github.io/House-Price-prediction-model/**](https://kartikeya-rana-2004.github.io/House-Price-prediction-model/)
+Every model used the same split: 80% of areas for training, 20% held back for testing.
 
-- **Real-Time Property Valuation:** Adjust median income, housing age, rooms per household, and coastal proximity classifications.
-- **Instant Confidence Bounds:** Calculates 90% confidence intervals and sub-5ms response latency.
-- **Feature Importance Diagnostics:** Explores the relative predictive impact of median income (49%), inland proximity penalties (16%), and geospatial coordinates (14%).
+| Model | R² | RMSE | Average miss |
+| :--- | ---: | ---: | ---: |
+| Histogram gradient boosting | 0.835 | $46,443 | $30,768 |
+| The smaller version on the page | 0.834 | $46,615 | $31,023 |
+| Random forest | 0.810 | $49,882 | $31,938 |
+| Ridge regression | 0.628 | $69,828 | $50,548 |
 
----
+- The page's "90% range" contained the true value for 85.4% of test areas, so it is a little too narrow.
+- Location matters more than income. Shuffling latitude or longitude hurts the estimates most, and shuffling income raises RMSE by $42,639.
+- The census capped values at $500,001, so the model can't learn prices above that.
+- This is one random split, not cross-validation. Nearby areas can fall on both sides, which makes the scores look better than they would for a new region.
 
-## 📊 Dataset & Features
+The notebook uses its own features and split. Its best random forest scores R² 0.82.
 
-The dataset contains aggregated demographics and housing statistics across 20,640 census block groups:
+## Files
 
-- `longitude`, `latitude`: Geospatial coordinates of the census block group.
-- `housing_median_age`: Median age of houses within the block group.
-- `total_rooms`, `total_bedrooms`: Total room counts.
-- `population`, `households`: Occupancy and density metrics.
-- `median_income`: Block group median income (scaled in tens of thousands of USD).
-- `median_house_value`: Target dependent variable ($ USD).
-- `ocean_proximity`: Categorical proximity classification (`NEAR BAY`, `<1H OCEAN`, `INLAND`, `NEAR OCEAN`, `ISLAND`).
+| Path | Contents |
+| :--- | :--- |
+| `california_housing_analysis.ipynb` | Exploration, linear regression and random forest |
+| `housing.csv` | The dataset |
+| `scripts/export_site_model.py` | Trains the models above and exports one for the page |
+| `web/` | Page source |
 
----
-
-## 🔬 Model Benchmarks & Comparison
-
-Models were evaluated across 10-fold cross-validation with standardized preprocessing and one-hot encoding for categorical proximity features:
-
-| Model Architecture | 10-Fold Cross-Validation $R^2$ | Root Mean Squared Error (RMSE) | Mean Absolute Error (MAE) | Status |
-| :--- | :---: | :---: | :---: | :--- |
-| **Random Forest (`n_estimators=100`)** | **0.824** | **$47,820** | **$31,450** | **Production Best** |
-| **Histogram Gradient Boosting** | 0.816 | $49,150 | $32,800 | Candidate |
-| **Ridge Regression (L2 Penalty)** | 0.648 | $68,200 | $49,600 | Linear Baseline |
-
----
-
-## 🛠️ Tech Stack
-
-- **Languages & Libraries:** Python 3.12, Pandas, NumPy, Scikit-Learn, SciPy
-- **Visualization:** Matplotlib, Seaborn, Chart.js, Tailwind CSS
-- **Data Acquisition:** `kagglehub` programmatic ingestion
-
----
-
-## 💻 Local Setup & Execution
+## Run the notebook
 
 ```bash
-# Clone the repository
-git clone https://github.com/Kartikeya-Rana-2004/House-Price-prediction-model.git
-cd House-Price-prediction-model
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Launch Jupyter Notebook
 jupyter notebook california_housing_analysis.ipynb
 ```
 
----
+## Rebuild the page
 
-## 👤 Author & Contact
+`index.html` is one self-contained file built from `web/`. Edit the source in `web/src`, not `index.html`.
 
-**Kartikeya Rana**  
-*Data Engineer & Machine Learning Specialist*  
-Penn State University — B.S. in Applied Data Science (Dec 2026)  
-- **Email:** [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)  
-- **LinkedIn:** [linkedin.com/in/kartikeyarana2004](https://linkedin.com/in/kartikeyarana2004)  
-- **GitHub:** [github.com/Kartikeya-Rana-2004](https://github.com/Kartikeya-Rana-2004)  
-- **Core Engineering Portfolio:** [Live Interactive Showcase](https://kartikeya-rana-2004.github.io/engineering-portfolio/)
+```bash
+python scripts/export_site_model.py   # recalculates the page's data
+cd web
+npm install
+npm run build     # writes ../index.html
+```
+
+Third-party components and fonts are listed in [web/THIRD_PARTY.md](web/THIRD_PARTY.md).
+
+## Author
+
+Kartikeya Rana, Applied Data Science at Penn State (graduating December 2026)
+
+[Portfolio](https://kartikeya-rana-2004.github.io/engineering-portfolio/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)

@@ -1,0 +1,7 @@
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Pacific water behind the map; price runs from pale sand to deep brick. */
+:root {
+  --face: "Hanken Grotesk", system-ui, sans-serif;
+  --bg: #ffffff; --panel: #ffffff; --wash: #eaf1f4; --ink: #14242c; --soft: #51646e; --line: #d5e0e5; --line-strong: #a7b9c1;
+  --accent: #a63a1e; --on-accent: #ffffff; --water: #dce9ee;
+}
