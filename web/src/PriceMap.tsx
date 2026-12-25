@@ -56,7 +56,7 @@ export function PriceMap({ at, onPick }: { at: Block; onPick: (lon: number, lat:
           }
         }} />
       <svg aria-hidden viewBox="0 0 28 28" className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2" style={{ left: `${px}%`, top: `${py}%`, transition: "left 250ms cubic-bezier(0.22,1,0.36,1), top 250ms cubic-bezier(0.22,1,0.36,1)" }}>
-        <circle cx="14" cy="14" r="9" fill="none" stroke="#0d1322" strokeWidth="7" /><circle cx="14" cy="14" r="9" fill="none" stroke="#fff" strokeWidth="3" />
+        <circle cx="14" cy="14" r="9" fill="none" stroke="var(--night)" strokeWidth="7" /><circle cx="14" cy="14" r="9" fill="none" stroke="var(--white)" strokeWidth="3" />
       </svg>
     </div>
   );

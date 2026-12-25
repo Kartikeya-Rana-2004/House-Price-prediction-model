@@ -77,14 +77,14 @@ export function Place() {
           <div>
             <Head title={`If only ${d.label.replace("Median h", "h").toLowerCase()} changed`} note="The line is the estimate and the shaded band is the likely range." />
             <SegmentedControl variant="tray" aria-label="Detail to change" options={dials.map((n) => ({ value: n, label: DIALS[n].short }))} value={dial} onChange={(v) => setDial(v as Dial)} />
-            <ChartContainer config={{ mid: { label: "Estimate", colors: flat("#f0c27a") }, band: { label: "Likely range", colors: flat("#f0c27a") } }} className="mt-5 h-72 w-full">
+            <ChartContainer config={{ mid: { label: "Estimate", colors: flat("var(--lamp)") }, band: { label: "Likely range", colors: flat("var(--lamp)") } }} className="mt-5 h-72 w-full">
               <ComposedChart data={curve} margin={{ left: 0, right: 14, top: 8 }}>
                 <CartesianGrid vertical={false} stroke="var(--line)" />
                 <XAxis dataKey="x" type="number" domain={[d.min, d.max]} tickFormatter={(v) => (dial === "income" ? thou(v * 10000) : String(Math.round(v)))} fontSize={15} tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis width={62} domain={[0, 600000]} ticks={[0, 200000, 400000, 600000]} tickFormatter={thou} fontSize={15} tickLine={false} axisLine={false} />
                 {tip((r) => d.format(r.x), (v) => (Array.isArray(v) ? `${thou(v[0])} to ${thou(v[1])}` : near(v)), { mid: "Estimate", band: "Likely range" })}
-                <Area dataKey="band" stroke="none" fill="#f0c27a" fillOpacity={0.18} isAnimationActive={false} activeDot={false} />
-                <Line dataKey="mid" stroke="#f0c27a" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                <Area dataKey="band" stroke="none" fill="var(--lamp)" fillOpacity={0.18} isAnimationActive={false} activeDot={false} />
+                <Line dataKey="mid" stroke="var(--lamp)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
                 <ReferenceLine x={slow[dial]} stroke="var(--ink)" strokeWidth={1.5} strokeDasharray="3 3" />
               </ComposedChart>
             </ChartContainer>

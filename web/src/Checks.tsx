@@ -1,3 +1,4 @@
+import { token } from "./ui/token";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SegmentedControl } from "@/components/affectui/segmented-control";
 import { WaffleChart } from "@/components/arc/waffle-chart/waffle-chart";
@@ -32,7 +33,7 @@ export function Accuracy() {
   const share = facts.within[String(limit) as "10"];
   const pos = (r: { real: number; guess: number }, w: number, h: number) => [PAD.l + (r.real / TOP) * (w - PAD.l - PAD.r), h - PAD.b - (Math.min(TOP, r.guess) / TOP) * (h - PAD.t - PAD.b)];
   const canvas = usePaint((g, w, h) => {
-    g.font = '15px "Hanken Grotesk", sans-serif'; g.fillStyle = "#555e73"; g.strokeStyle = "#dde2ec";
+    g.font = '500 15px "Hanken Grotesk", sans-serif'; g.fillStyle = token("--soft"); g.strokeStyle = token("--line");
     for (const v of [0, 100000, 200000, 300000, 400000, 500000]) {
       const [x, y] = pos({ real: v, guess: v }, w, h);
       g.textAlign = "right"; g.fillText(thou(v), PAD.l - 9, y + 5);
@@ -44,7 +45,7 @@ export function Accuracy() {
       for (const r of test) if (Math.abs(r.real - r.guess) <= limit * 1000 === inside) { const [x, y] = pos(r, w, h); g.moveTo(x + 2, y); g.arc(x, y, 2, 0, 7); }
       g.fill();
     }
-    g.globalAlpha = 1; g.strokeStyle = "#141b2c"; g.lineWidth = 1.5; g.beginPath();
+    g.globalAlpha = 1; g.strokeStyle = token("--ink"); g.lineWidth = 1.5; g.beginPath();
     g.moveTo(...(pos({ real: 0, guess: 0 }, w, h) as [number, number])); g.lineTo(...(pos({ real: TOP, guess: TOP }, w, h) as [number, number])); g.stroke();
     if (over) { const [x, y] = pos(over, w, h); g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 7, 0, 7); g.stroke(); }
   }, [limit, over]);
@@ -97,7 +98,7 @@ export function Somewhere() {
   }), [size]);
   const canvas = usePaint((g, w, h) => {
     if (size) {
-      g.strokeStyle = "#dde2ec"; g.beginPath();
+      g.strokeStyle = token("--line"); g.beginPath();
       for (let x = Math.ceil(BOUNDS.w / size) * size; x < BOUNDS.e; x += size) { const [p] = xy(x, 40, w, h); g.moveTo(p, 0); g.lineTo(p, h); }
       for (let y = Math.ceil(BOUNDS.s / size) * size; y < BOUNDS.n; y += size) { const [, p] = xy(-120, y, w, h); g.moveTo(0, p); g.lineTo(w, p); }
       g.stroke();
@@ -134,7 +135,7 @@ export function Range() {
   return (
     <Section title="A 90% range should be right 90% of the time" lead="Next to each estimate the page gives a likely range. The first version was too sure of itself, so I measured by how much and widened it.">
       <div className="grid gap-x-16 gap-y-14 sm:grid-cols-2">
-        {([["Before", r.before, "#8c97ae", r.average_width_before], ["After", r.after, BLUE, r.average_width_after]] as const).map(([name, share, color, width]) => (
+        {([["Before", r.before, "var(--line-strong)", r.average_width_before], ["After", r.after, BLUE, r.average_width_after]] as const).map(([name, share, color, width]) => (
           <div key={name}><Head title={`${name}: ${pct(share, 1)} held the true value`} note={`Ranges were ${usd(width)} wide on average.`} />
             <WaffleChart label={`${name}: test neighborhoods whose value fell inside the range`} data={cells(share, color)} decimals={1} rows={10} columns={10} formatValue={(v) => `${v}%`} /></div>
         ))}

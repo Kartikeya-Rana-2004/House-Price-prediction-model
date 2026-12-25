@@ -4,5 +4,6 @@
   --face: "Hanken Grotesk", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif;
   --bg: #ffffff; --panel: #ffffff; --wash: #eef1f6; --ink: #141b2c; --soft: #555e73; --line: #dde2ec; --line-strong: #aeb7c9;
   --accent: #3f62c4; --on-accent: #ffffff; --over: #d2691e; --low: #3f62c4; --high: #d2691e;
+  --white: #ffffff; --night: #0d1322; --dark: #141b2c; --lamp: #f0c27a;
   --surface-raised: #ffffff; --shadow-floating: 0 12px 32px rgb(20 27 44 / .16);
 }
