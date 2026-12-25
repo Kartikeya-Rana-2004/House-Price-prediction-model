@@ -55,6 +55,6 @@ Third-party components and fonts are listed in [web/THIRD_PARTY.md](web/THIRD_PA
 
 ## Author
 
-Kartikeya Rana, Applied Data Science at Penn State (graduating December 2026)
+Kartikeya Rana, Applied Data Science, Penn State (graduated December 2026)
 
 [Portfolio](https://kartikeya-rana-2004.github.io/engineering-portfolio/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)
