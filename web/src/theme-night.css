@@ -1,0 +1,9 @@
+/* The dark half of the page: the same names with night values. */
+.night {
+  --bg: #0d1322; --panel: #161e31; --wash: #1f2940; --ink: #f4f1ea; --soft: #b3bbcd; --line: #2b3650; --line-strong: #56627f;
+  --accent: #f0c27a; --on-accent: #141b2c; --low: #6f92f2; --high: #d97b2b;
+  --foreground: var(--ink); --surface: var(--panel); --surface-muted: var(--wash); --border: var(--line); --text-secondary: var(--soft); --text-muted: var(--soft); --surface-raised: #1f2940;
+  --aui-ink: var(--ink); --aui-muted: var(--soft); --aui-border: var(--line); --aui-surface: var(--line-strong); --aui-subtle: var(--wash); --aui-focus: var(--accent);
+  background: var(--bg); color: var(--ink);
+}
+.night * { border-color: var(--line); }

@@ -1,94 +1,60 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AnimatedNumber } from "@/components/motion/animated-number";
+import type { ReactNode } from "react";
+import { ChartTooltip, ChartTooltipContent } from "@/components/evilcharts/ui/recharts-tooltip";
 import { RangeSlider } from "@/components/motion/range-slider";
 
-const PAGES = "https://kartikeya-rana-2004.github.io";
-export const SITES = {
-  portfolio: `${PAGES}/engineering-portfolio/`,
-  sales: `${PAGES}/Adventure-works-dataset-project/`,
-  housing: `${PAGES}/House-Price-prediction-model/`,
-  truecost: `${PAGES}/TrueCost/`,
-  forecast: `${PAGES}/market-trend-forecast/`,
-};
-export const repo = (name: string, path = "") => `https://github.com/Kartikeya-Rana-2004/${name}${path && `/blob/main/${path}`}`;
+export const PORTFOLIO = "https://kartikeya-rana.kartikeya-rana-portfolio.workers.dev/";
+export const REPO = "https://github.com/Kartikeya-Rana-2004/House-Price-prediction-model";
+export const file = (path: string) => `${REPO}/blob/main/${path}`;
+export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+export const near = (n: number) => usd(Math.round(n / 1000) * 1000);
+export const thou = (n: number) => n === 0 ? "$0" : `${n < 0 ? "-" : ""}$${Math.round(Math.abs(n) / 1000)}K`;
+export const int = (n: number) => Math.round(n).toLocaleString("en-US");
+export const pct = (n: number, d = 0) => `${(n * 100).toFixed(d)}%`;
+export const flat = (c: string) => ({ light: [c] });
 
-export function Header({ title, source }: { title: string; source: string }) {
+export function Section({ title, lead, children, id }: { title: ReactNode; lead?: ReactNode; children: ReactNode; id?: string }) {
   return (
-    <header className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-5">
-      <a href="#top" className="font-semibold no-underline">{title}</a>
-      <nav aria-label="Site" className="flex gap-6 text-base">
-        <a className="link inline-flex min-h-11 items-center" href={SITES.portfolio}>All projects</a>
-        <a className="link inline-flex min-h-11 items-center" href={source}>Source code</a>
-      </nav>
-    </header>
-  );
-}
-
-export function Footer({ children }: { children?: ReactNode }) {
-  return (
-    <footer className="wrap mt-24 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t py-8 text-base text-(--soft)">
-      <p className="m-0">{children ?? "Built by Kartikeya Rana, Applied Data Science, Penn State."}</p>
-      <p className="m-0 flex gap-6">
-        <a className="link" href="https://github.com/Kartikeya-Rana-2004">GitHub</a>
-        <a className="link" href="https://linkedin.com/in/kartikeyarana2004">LinkedIn</a>
-        <a className="link" href="mailto:kartikeyarana2004@gmail.com">Email</a>
-      </p>
-    </footer>
-  );
-}
-
-export function Section({ title, lead, children, id }: { title: string; lead?: ReactNode; children: ReactNode; id?: string }) {
-  return (
-    <section id={id} className="wrap mt-24 scroll-mt-8">
-      <h2 className="m-0 max-w-[24ch] text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.12] font-bold tracking-[-0.015em]">{title}</h2>
-      {lead && <p className="mt-3 mb-0 max-w-[62ch] text-(--soft)">{lead}</p>}
-      <div className="mt-8">{children}</div>
+    <section id={id} className="wrap scroll-mt-0 pt-28 sm:pt-40">
+      <h2 tabIndex={-1} className="m-0 max-w-[22ch] outline-none">{title}</h2>
+      {lead && <p className="mt-5 mb-0 max-w-[60ch] text-[1.125rem] text-(--soft)">{lead}</p>}
+      <div className="mt-12">{children}</div>
     </section>
   );
 }
 
-export function Stat({ label, value, format, note }: { label: string; value: number; format: (n: number) => string; note?: string }) {
+export const Head = ({ title, note }: { title: string; note?: ReactNode }) => (
+  <div className="mb-5"><h3 className="m-0">{title}</h3>{note && <p className="mt-1 mb-0 max-w-[56ch] text-(--soft)">{note}</p>}</div>
+);
+export const Read = ({ children }: { children: ReactNode }) => <p className="mt-5 mb-0 max-w-[60ch] text-(--soft) [&_b]:font-semibold [&_b]:text-(--ink)">{children}</p>;
+export const Key = ({ items }: { items: [string, string][] }) => (
+  <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">{items.map(([n, c]) => <li key={n} className="flex items-center gap-2"><i aria-hidden className="size-3 rounded-full" style={{ background: c }} />{n}</li>)}</ul>
+);
+
+/** One bar per row, name on the left and figure on the right. */
+export function Bars({ rows, color = "var(--low)", format }: { rows: { name: string; value: number; color?: string; note?: string }[]; color?: string; format: (n: number) => string }) {
+  const max = Math.max(...rows.map((r) => r.value));
   return (
-    <div>
-      <dt className="text-base text-(--soft)">{label}</dt>
-      <dd className="m-0 text-[1.6rem] leading-tight font-semibold tracking-[-0.01em]">
-        <AnimatedNumber value={value} format={format} duration={0.6} startOnView={false} />
-      </dd>
-      {note && <dd className="m-0 text-base text-(--soft)">{note}</dd>}
-    </div>
+    <ul className="m-0 grid list-none gap-4 p-0">
+      {rows.map((r) => (
+        <li key={r.name}>
+          <div className="flex items-baseline justify-between gap-4"><span>{r.name}{r.note && <span className="text-(--soft)"> {r.note}</span>}</span><span className="num font-semibold">{format(r.value)}</span></div>
+          <div className="mt-1 h-3 rounded-r-[4px]" style={{ width: `${(r.value / max) * 100}%`, background: r.color ?? color }} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** Transitions.dev text swap: the old words leave, the new ones arrive. */
-export function Swap({ children }: { children: string }) {
-  const [shown, setShown] = useState(children);
-  const [phase, setPhase] = useState("");
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (children === shown) return;
-    setPhase("is-exit");
-    const t = setTimeout(() => {
-      setShown(children);
-      setPhase("is-enter-start");
-      requestAnimationFrame(() => requestAnimationFrame(() => setPhase("")));
-    }, 150);
-    return () => clearTimeout(t);
-  }, [children, shown]);
-  return <span ref={ref} className={`t-text-swap ${phase}`}>{shown}</span>;
-}
-
-export function Slider({ label, value, onChange, min, max, step, format }: {
-  label: string; value: number; onChange: (v: number) => void; min: number; max: number; step: number; format: (v: number) => string;
-}) {
+export function Slider({ label, value, onChange, min, max, step, format }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step: number; format: (v: number) => string }) {
   return (
     <div>
-      <div className="flex justify-between gap-4 text-base"><span>{label}</span><span className="num font-semibold">{format(value)}</span></div>
+      <div className="flex justify-between gap-4"><span>{label}</span><span className="num font-semibold">{format(value)}</span></div>
       <RangeSlider value={value} onValueChange={onChange} min={min} max={max} step={step} showTicks={false} aria-label={label} formatValueText={format} />
     </div>
   );
 }
 
-export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-export const compactUsd = (n: number) => (Math.abs(n) >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : Math.abs(n) >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`);
-export const int = (n: number) => Math.round(n).toLocaleString("en-US");
-export const pct = (n: number, d = 0) => `${(n * 100).toFixed(d)}%`;
+export const tip = (label: (r: any) => string, f: (v: any) => string, names: Record<string, string>) => (
+  <ChartTooltip cursor={{ stroke: "var(--line-strong)" }} content={<ChartTooltipContent labelFormatter={(_, p) => p?.[0] && label(p[0].payload)}
+    formatter={(v, n) => <span className="num flex w-full justify-between gap-5"><span className="text-(--soft)">{names[String(n)] ?? String(n)}</span><span>{f(v)}</span></span>} />} />
+);

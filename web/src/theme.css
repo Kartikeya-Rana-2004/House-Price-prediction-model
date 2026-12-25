@@ -1,7 +1,8 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* Pacific water behind the map; price runs from pale sand to deep brick. */
+@font-face { font-family: "Newsreader"; src: url("@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
-  --face: "Hanken Grotesk", system-ui, sans-serif;
-  --bg: #ffffff; --panel: #ffffff; --wash: #eaf1f4; --ink: #14242c; --soft: #51646e; --line: #d5e0e5; --line-strong: #a7b9c1;
-  --accent: #a63a1e; --on-accent: #ffffff; --water: #dce9ee;
+  --face: "Hanken Grotesk", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif;
+  --bg: #ffffff; --panel: #ffffff; --wash: #eef1f6; --ink: #141b2c; --soft: #555e73; --line: #dde2ec; --line-strong: #aeb7c9;
+  --accent: #3f62c4; --on-accent: #ffffff; --over: #d2691e; --low: #3f62c4; --high: #d2691e;
+  --surface-raised: #ffffff; --shadow-floating: 0 12px 32px rgb(20 27 44 / .16);
 }

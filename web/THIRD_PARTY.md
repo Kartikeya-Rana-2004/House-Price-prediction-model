@@ -5,6 +5,11 @@
 - [AffectUI](https://github.com/flohoeller/affectui), in `src/components/affectui`. Copyright (c) 2026 Florian Höller (adfects)
 - [Evil Charts](https://evilcharts.com), in `src/components/evilcharts`. Copyright (c) 2026 Gurbinder
 - [beUI](https://beui.dev), in `src/components/motion`. Copyright (c) 2026 Saurabh Chauhan
+- [UI Arc](https://uiarc.dev), in `src/components/arc`. Copyright (c) Elia Kuratli
+
+## Free components
+
+- [Kobra](https://kobra.systems), the menu icon in `src/components/kobra`
 
 ## Libraries, MIT licence
 
@@ -20,7 +25,9 @@ The other packages are in `package.json`, each with its own licence.
 
 Text changes follow the recipes at [transitions.dev](https://transitions.dev), which are free to use.
 
-## Font, SIL Open Font License 1.1
+## Fonts, SIL Open Font License 1.1
+
+[Newsreader](https://github.com/productiontype/Newsreader). Copyright 2020 The Newsreader Project Authors.
 
 [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk). Copyright 2021 The Hanken Grotesk Project Authors. Licence text: https://openfontlicense.org
 

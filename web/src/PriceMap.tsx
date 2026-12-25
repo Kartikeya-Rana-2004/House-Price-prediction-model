@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { LIGHTS, shade } from "./Dusk";
 import { type Block, lat, lon, N, nearest, value } from "./model";
 
-const BOUNDS = { w: -124.6, e: -114, s: 32.3, n: 42.2 };
+export const BOUNDS = { w: -124.6, e: -114, s: 32.3, n: 42.2 };
 const SQUASH = 0.8; // cos(37 degrees), so the state keeps its shape
 export const RATIO = ((BOUNDS.e - BOUNDS.w) * SQUASH) / (BOUNDS.n - BOUNDS.s);
-export const RAMP = ["#e9c98f", "#e5a765", "#d97f45", "#bf5530", "#93301f", "#5e1716"];
-const STEPS = [100000, 150000, 200000, 275000, 375000];
-const colour = (v: number) => RAMP[STEPS.findIndex((s) => v < s) === -1 ? 5 : STEPS.findIndex((s) => v < s)];
 
-const xy = (x: number, y: number, w: number, h: number) => [((x - BOUNDS.w) / (BOUNDS.e - BOUNDS.w)) * w, ((BOUNDS.n - y) / (BOUNDS.n - BOUNDS.s)) * h];
+export const xy = (x: number, y: number, w: number, h: number) => [((x - BOUNDS.w) / (BOUNDS.e - BOUNDS.w)) * w, ((BOUNDS.n - y) / (BOUNDS.n - BOUNDS.s)) * h];
 
 export function PriceMap({ at, onPick }: { at: Block; onPick: (lon: number, lat: number) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -32,7 +30,7 @@ export function PriceMap({ at, onPick }: { at: Block; onPick: (lon: number, lat:
     const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => value(a) - value(b));
     for (const i of order) {
       const [x, y] = xy(lon(i), lat(i), w, h);
-      g.fillStyle = colour(value(i));
+      g.fillStyle = LIGHTS[shade(value(i))];
       g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     }
   }, [size]);
@@ -58,7 +56,7 @@ export function PriceMap({ at, onPick }: { at: Block; onPick: (lon: number, lat:
           }
         }} />
       <svg aria-hidden viewBox="0 0 28 28" className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2" style={{ left: `${px}%`, top: `${py}%`, transition: "left 250ms cubic-bezier(0.22,1,0.36,1), top 250ms cubic-bezier(0.22,1,0.36,1)" }}>
-        <circle cx="14" cy="14" r="9" fill="none" stroke="#fff" strokeWidth="6" /><circle cx="14" cy="14" r="9" fill="none" stroke="#14242c" strokeWidth="3" />
+        <circle cx="14" cy="14" r="9" fill="none" stroke="#0d1322" strokeWidth="7" /><circle cx="14" cy="14" r="9" fill="none" stroke="#fff" strokeWidth="3" />
       </svg>
     </div>
   );

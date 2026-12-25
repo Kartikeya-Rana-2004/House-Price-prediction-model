@@ -12,13 +12,14 @@ Every model used the same split: 80% of areas for training, 20% held back for te
 
 | Model | R² | RMSE | Average miss |
 | :--- | ---: | ---: | ---: |
-| Histogram gradient boosting | 0.835 | $46,443 | $30,768 |
-| The smaller version on the page | 0.834 | $46,615 | $31,023 |
+| Histogram gradient boosting | 0.840 | $45,762 | $30,411 |
+| The smaller version on the page | 0.835 | $46,476 | $31,059 |
 | Random forest | 0.810 | $49,882 | $31,938 |
 | Ridge regression | 0.628 | $69,828 | $50,548 |
 
-- The page's "90% range" contained the true value for 85.4% of test areas, so it is a little too narrow.
-- Location matters more than income. Shuffling latitude or longitude hurts the estimates most, and shuffling income raises RMSE by $42,639.
+- Half of the page's estimates are within $20,892, and 82% are within $50,000.
+- The page's "90% range" holds the true value for 90.3% of test areas. The first version held 84.8%, so I widened it.
+- Location matters more than income. Shuffling latitude or longitude hurts the estimates most, and shuffling income raises RMSE by $41,054.
 - The census capped values at $500,001, so the model can't learn prices above that.
 - This is one random split. Nearby areas fall on both sides of it, so the model can copy the house next door. The next section measures how much that flatters the score.
 
@@ -81,4 +82,4 @@ Third-party components and fonts are listed in [web/THIRD_PARTY.md](web/THIRD_PA
 
 Kartikeya Rana, Applied Data Science, Penn State (graduated December 2026)
 
-[Portfolio](https://kartikeya-rana-2004.github.io/engineering-portfolio/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)
+[Portfolio](https://kartikeya-rana.kartikeya-rana-portfolio.workers.dev/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)

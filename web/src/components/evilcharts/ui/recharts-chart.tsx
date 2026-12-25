@@ -90,7 +90,7 @@ interface ChartContainerProps
 function ChartContainer({
   id,
   config,
-  initialDimension = { width: 320, height: 200 },
+  initialDimension = { width: 640, height: 480 },
   className,
   children,
   footer,
