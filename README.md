@@ -20,7 +20,23 @@ Every model used the same split: 80% of areas for training, 20% held back for te
 - The page's "90% range" contained the true value for 85.4% of test areas, so it is a little too narrow.
 - Location matters more than income. Shuffling latitude or longitude hurts the estimates most, and shuffling income raises RMSE by $42,639.
 - The census capped values at $500,001, so the model can't learn prices above that.
-- This is one random split, not cross-validation. Nearby areas can fall on both sides, which makes the scores look better than they would for a new region.
+- This is one random split. Nearby areas fall on both sides of it, so the model can copy the house next door. The next section measures how much that flatters the score.
+
+## Would it work somewhere new?
+
+`scripts/deep_checks.py` hides whole squares of the map from the model, then asks it to price them. Each figure is an average of five runs.
+
+| Hidden from the model | Average miss | Without knowing the location |
+| :--- | ---: | ---: |
+| Random areas, the usual test | $31,191 | $46,721 |
+| Quarter-degree squares | $40,010 | $48,403 |
+| Half-degree squares | $42,528 | $48,848 |
+| One-degree squares, about 69 miles tall | $49,102 | $50,179 |
+| Two-degree squares | $50,909 | $48,908 |
+
+So the $31,000 figure is fair for a gap between known neighbors, and too kind for a new place. Once whole squares of two degrees are hidden, knowing the location no longer helps.
+
+The same script fixes the range. It keeps part of the training set back, measures how often the range is wrong there, and widens it by $4,683 on each side. On the test areas the range then holds the true value 90.3% of the time, up from 84.8%.
 
 The notebook uses its own features and split. Its best random forest scores R² 0.82.
 
@@ -31,6 +47,7 @@ The notebook uses its own features and split. Its best random forest scores R² 
 | `california_housing_analysis.ipynb` | Exploration, linear regression and random forest |
 | `housing.csv` | The dataset |
 | `scripts/export_site_model.py` | Trains the models above and exports one for the page |
+| `scripts/deep_checks.py` | The hidden-square test and the corrected range, saved in `evidence/` |
 | `web/` | Page source |
 
 ## Run the notebook
@@ -38,6 +55,13 @@ The notebook uses its own features and split. Its best random forest scores R² 
 ```bash
 pip install -r requirements.txt
 jupyter notebook california_housing_analysis.ipynb
+```
+
+## Run the deeper checks
+
+```bash
+python scripts/deep_checks.py          # about 40 seconds
+python -m unittest discover -s tests
 ```
 
 ## Rebuild the page

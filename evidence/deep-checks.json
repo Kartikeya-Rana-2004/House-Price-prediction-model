@@ -1,0 +1,54 @@
+{
+  "hidden_squares": [
+    {
+      "square_degrees": null,
+      "average_miss": 31191,
+      "lowest": 31112,
+      "highest": 31238,
+      "r2": 0.837,
+      "average_miss_without_location": 46721
+    },
+    {
+      "square_degrees": 0.25,
+      "average_miss": 40010,
+      "lowest": 38483,
+      "highest": 42027,
+      "r2": 0.75,
+      "average_miss_without_location": 48403
+    },
+    {
+      "square_degrees": 0.5,
+      "average_miss": 42528,
+      "lowest": 41078,
+      "highest": 44453,
+      "r2": 0.731,
+      "average_miss_without_location": 48848
+    },
+    {
+      "square_degrees": 1.0,
+      "average_miss": 49102,
+      "lowest": 46352,
+      "highest": 54007,
+      "r2": 0.618,
+      "average_miss_without_location": 50179
+    },
+    {
+      "square_degrees": 2.0,
+      "average_miss": 50909,
+      "lowest": 46517,
+      "highest": 62679,
+      "r2": 0.608,
+      "average_miss_without_location": 48908
+    }
+  ],
+  "range": {
+    "asked_for": 0.9,
+    "before": 0.8484,
+    "after": 0.9026,
+    "widened_by": 4683,
+    "average_width_before": 135146,
+    "average_width_after": 144511,
+    "average_miss": 31059
+  },
+  "note": "Hidden-square figures are averages over five random assignments of squares to folds."
+}
